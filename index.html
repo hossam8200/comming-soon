@@ -1,68 +1,85 @@
-<!Doctype html>
-<html lang="en" dir="ltr">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="utf-8">
-  <title> Comming Soon page </title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة سولي - Soli Game</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="container">
-  <h1>AICT IT Team </h1>
-  <h2> service will back soon .. </h2>
+    <div class="game-container">
+        <header>
+            <h1>🌟 لعبة سولي 🌟</h1>
+            <p class="subtitle">لعبة تعليمية للأطفال</p>
+        </header>
 
-<div class="count">
-  <div class="countd">
-    <span id="days">00</span>
-    Days
-  </div>
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <div class="welcome-box">
+                <h2>أهلاً بك يا بطل! 👋</h2>
+                <p>هل أنت مستعد للتحدي؟</p>
+                <div class="category-buttons">
+                    <button class="cat-btn general-knowledge" onclick="selectCategory('general')">
+                        <span class="icon">🌍</span>
+                        <span>معلومات عامة</span>
+                    </button>
+                    <button class="cat-btn math" onclick="selectCategory('math')">
+                        <span class="icon">🔢</span>
+                        <span>الرياضيات</span>
+                    </button>
+                    <button class="cat-btn quran" onclick="selectCategory('quran')">
+                        <span class="icon">📖</span>
+                        <span>القرآن الكريم</span>
+                    </button>
+                    <button class="cat-btn mixed" onclick="selectCategory('mixed')">
+                        <span class="icon">🎲</span>
+                        <span>كل الأقسام</span>
+                    </button>
+                </div>
+            </div>
+        </div>
 
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="score-box">
+                    <span>النقاط: </span>
+                    <span id="score">0</span>
+                </div>
+                <div class="question-count">
+                    <span id="question-number">1</span> / 10
+                </div>
+            </div>
 
-    <div class="countd">
-      <span id="hours">00</span>
-      Hours
+            <div class="question-box">
+                <div class="category-badge" id="current-category"></div>
+                <h3 id="question-text">السؤال يظهر هنا</h3>
+            </div>
+
+            <div class="answers-container" id="answers-container">
+                <!-- Answer buttons will be generated here -->
+            </div>
+
+            <div id="feedback" class="feedback"></div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="screen">
+            <div class="result-box">
+                <div class="emoji-result" id="emoji-result">🏆</div>
+                <h2 id="result-title">أحسنت!</h2>
+                <div class="final-score">
+                    <p>نتيجتك النهائية:</p>
+                    <span id="final-score">0</span> من 100
+                </div>
+                <div class="stars" id="stars"></div>
+                <p id="result-message"></p>
+                <button class="play-again-btn" onclick="restartGame()">العب مرة أخرى 🔄</button>
+            </div>
+        </div>
     </div>
 
-
-      <div class="countd">
-        <span id="minutes">00</span>
-        Minutes
-      </div>
-
-
-        <div class="countd">
-          <span id="seconds">00</span>
-          SECONDS
-</div>
-</div>
-</div>
-
-<script type="text/javascript">
-
-var count = new Date("dec 1,2019 00:00:00").getTime();
-var x = setInterval(function() {
-var now = new Date().getTime();
-var d = count -now;
-var days = Math.floor(d/(1000*60*60*24));
-var hours =Math.floor((d%(1000*60*60*24))/(1000*60*60));
-var minutes=Math.floor((d%(1000*60*60))/(1000*60));
-var seconds=Math.floor((d%(1000*60))/1000);
-
-document.getElementById("days").innerHTML = days;
-document.getElementById("hours").innerHTML= hours;
-document.getElementById("minutes").innerHTML= minutes;
-document.getElementById("seconds").innerHTML= seconds;
-
-if (d <= 0){
-  clearInterval(x);
-}
-
-},1000);
-
-
-
-
-</script>
-
+    <script src="script.js"></script>
 </body>
-
 </html>
